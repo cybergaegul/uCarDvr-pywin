@@ -40,8 +40,18 @@ It operates strictly as a **USB Mass Storage Device**, NOT a UVC webcam (which i
 | `xufs_player.py` | **Integrated GUI** — Tab 1 [Live View]: Real-time screen, snapshot, local record. / Tab 2 [Explorer]: SD list (sorting), playback (audio, volume, seek, loop, auto-play), delete, protect, download. |
 | `xufs_probe.py` | Diagnostic Tool — BPB/Root dentry validation, full command sequence, global change monitoring (`--scsi`). |
 | `PROTOCOL.md` | Protocol Specification (Based on empirical verification). |
+| `build_exe.bat` | Standalone exe build script — produces a Python-free package
+|                  (`dist/uCarDvr-pywin-v0.1.0-win64.zip`). |
+| `i18n.py` | Localization — English default, Korean optional (`--lang en|ko`, auto-detected). |
 
 Audio output uses the built-in Windows API (winmm waveOut) — `opencv-python` and `numpy` are the only external packages required for playback.
+
+## Building the Standalone exe (Optional)
+
+Run `build_exe.bat` — PyInstaller builds a self-contained package and produces
+`dist/uCarDvr-pywin-v0.1.0-win64.zip`. Extract it on any Windows PC and run `uCarDvr-pywin.exe`
+(no Python needed; the exe requests administrator rights via UAC on launch).
+Requires `pip install pyinstaller` at build time only.
 
 ## Usage Sequence
 

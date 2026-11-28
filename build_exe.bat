@@ -1,11 +1,11 @@
 @echo off
-rem uCarDvr standalone exe build - creates dist/uCarDvr-v0.1.0-win64.zip
+rem uCarDvr standalone exe build - creates dist/uCarDvr-pywin-v0.1.0-win64.zip
 rem Usage: build_exe.bat  (run in this folder; requires: pip install pyinstaller)
 
 setlocal
 set VERSION=0.1.0
-set APPNAME=uCarDvr
-set OUTDIR=dist/uCarDvr-v%VERSION%-win64
+set APPNAME=uCarDvr-pywin
+set OUTDIR=dist/uCarDvr-pywin-v%VERSION%-win64
 set SL=\
 
 cd /d "%~dp0"

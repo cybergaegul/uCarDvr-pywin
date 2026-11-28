@@ -60,9 +60,18 @@ elen1 섹터 0에 기록하는 **모션 JPEG(1280×720)** 를 폴링해 받는�
 | `xufs_lib.py` | 공통 라이브러리 — elen1 탐색, FAT LCN→LBA 매핑, SCSI READ(10) 패스스루, 니블 신호, 프레임/응답 파싱, 재생 스트림 캡처, MJPEG AVI 작성(오디오 뮥싱 포함) |
 | `xufs_player.py` | **통합 GUI** — 탭 1 [라이브 뷰]: 실시간 화면·스냅샷·로컬 녹화 / 탭 2 [녹화 탐색]: SD 목록(정렬)·재생(소리·볼륨·시크·반복·자동재생)·삭제·보호·다운로드 |
 | `xufs_probe.py` | 진단 도구 — BPB/루트 덴트리 검증, 전체 명령 시퀀스, 광역 변화 감시 (`--scsi`) |
-| `PROTOCOL.ko.md` | 한국어 프로토콜 명세 (실측 검증 기반.) |
+| `PROTOCOL.md` | 프로토콜 명세 (실측 검증 기반.) |
+| `build_exe.bat` | 단독실행형 EXE 빌드 스크립트 — Python-free 패키지
+|                  (`dist/uCarDvr-pywin-v0.1.0-win64.zip`)를 생성. |
+| `i18n.py` | 다국어 지원 — 기본값 영문, 한국어 옵션 (`--lang en|ko`, 언어는 자동으로 감지됨). |
 
 오디오 출력은 Windows 내장 API(winmm waveOut)를 직접 사용 — 재생에 필요한 패키지는 `opencv-python`과 `numpy`뿐이다.
+
+## 단독실행형 EXE 빌드 (옵션)
+`build_exe.bat` 실행 — PyInstaller는 자체 컨테이너형 패키지 `dist/uCarDvr-pywin-v0.1.0-win64.zip`를 빌드하고 생성합니다.
+Windows PC에서 압축을 풀고 'uCarDvr-pywin.exe'를 실행하세요.
+(Python은 필요하지 않습니다; EXE 실행 시 UAC를 통해 관리자 권한을 요청합니다.)
+빌드 시에만 `pip install pyinstaller`가 필요합니다.
 
 ## 사용 순서
 
